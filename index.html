@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Fresh Meat Shop</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700;800&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --red:   #8B0000;
+      --red2:  #C0392B;
+      --red3:  #E74C3C;
+      --gold:  #C9963A;
+      --gold2: #E8B84B;
+      --dark:  #111;
+      --dark2: #1C1C1C;
+      --dark3: #272727;
+      --muted: rgba(255,255,255,0.45);
+      --cream: #F8F1E7;
+    }
+
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Outfit', sans-serif;
+      background: var(--dark);
+      color: var(--cream);
+      overflow-x: hidden;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 40px;
+      background: rgba(0,0,0,0.88);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--gold2);
+      white-space: nowrap;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: rgba(255,255,255,0.65);
+      font-size: 12px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      transition: color 0.3s;
+    }
+    .nav-links a:hover { color: var(--gold2); }
+
+    @media (max-width: 600px) {
+      nav { padding: 14px 20px; }
+      .nav-links { gap: 16px; }
+      .nav-links a { font-size: 10px; letter-spacing: 1px; }
+    }
+
+    /* HERO */
+    .hero {
+      position: relative;
+      height: 100vh;
+      min-height: 500px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      /* reliable picsum image - always loads */
+      background-image: url('https://images.unsplash.com/photo-1529692236671-f1f6cf9683ba?w=1600&q=80&fit=crop');
+      background-size: cover;
+      background-position: center;
+      filter: brightness(0.22) saturate(1.4);
+      animation: bgZoom 20s ease-in-out infinite alternate;
+    }
+
+    @keyframes bgZoom {
+      from { transform: scale(1.04); }
+      to   { transform: scale(1.10); }
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at center, rgba(139,0,0,0.15) 0%, rgba(0,0,0,0.55) 100%);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 0 20px;
+      max-width: 760px;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--gold);
+      font-size: 10px;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      margin-bottom: 22px;
+      opacity: 0;
+      animation: riseIn 0.9s ease 0.3s forwards;
+    }
+
+    .hero-eyebrow::before,
+    .hero-eyebrow::after {
+      content: '';
+      width: 32px; height: 1px;
+      background: var(--gold);
+      opacity: 0.6;
+    }
+
+    .hero h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(48px, 11vw, 108px);
+      font-weight: 800;
+      line-height: 0.92;
+      letter-spacing: -1px;
+      opacity: 0;
+      animation: riseIn 0.9s ease 0.5s forwards;
+    }
+
+    .hero h1 em {
+      display: block;
+      font-style: normal;
+      color: var(--red3);
+    }
+
+    .hero-tagline {
+      margin-top: 22px;
+      font-size: 13px;
+      font-weight: 300;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.5);
+      opacity: 0;
+      animation: riseIn 0.9s ease 0.7s forwards;
+    }
+
+    .hero-support {
+      margin-top: 18px;
+      font-size: 12px;
+      color: rgba(255,255,255,0.55);
+      letter-spacing: 1px;
+      max-width: 520px;
+      margin-inline: auto;
+      line-height: 1.8;
+    }
+
+    .hero-actions {
+      margin-top: 38px;
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+      opacity: 0;
+      animation: riseIn 0.9s ease 0.9s forwards;
+    }
+
+    @keyframes riseIn {
+      from { opacity:0; transform:translateY(22px); }
+      to   { opacity:1; transform:translateY(0); }
+    }
+
+    .btn-red {
+      background: var(--red);
+      color: #fff;
+      padding: 13px 32px;
+      border-radius: 3px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: background 0.25s, transform 0.2s;
+    }
+    .btn-red:hover { background: var(--red2); transform: translateY(-2px); }
+
+    .btn-outline {
+      background: transparent;
+      color: #fff;
+      padding: 13px 32px;
+      border-radius: 3px;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: 1px solid rgba(255,255,255,0.3);
+      cursor: pointer;
+      transition: border-color 0.25s, transform 0.2s;
+    }
+    .btn-outline:hover { border-color: #fff; transform: translateY(-2px); }
+
+    .btn-whatsapp {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: #25D366;
+      color: #111;
+      padding: 13px 28px;
+      border-radius: 3px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.2s, opacity 0.2s;
+    }
+    .btn-whatsapp:hover { opacity: 0.95; transform: translateY(-2px); }
+
+    .insta-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: linear-gradient(135deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+      color: #111;
+      padding: 14px 18px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      transition: opacity 0.2s, transform 0.2s;
+    }
+    .insta-link:hover { opacity: 0.95; transform: translateY(-2px); }
+
+    .whatsapp-float {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 999;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #25D366;
+      color: #111;
+      padding: 14px 18px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.2);
+      transition: transform 0.2s, box-shadow 0.25s;
+    }
+    .whatsapp-float:hover { transform: translateY(-3px); box-shadow: 0 22px 48px rgba(0,0,0,0.24); }
+
+    html { scroll-padding-top: 110px; }
+    #contact-anchor {
+      display: block;
+      position: relative;
+      top: -110px;
+      visibility: hidden;
+    }
+    footer#contact {
+      scroll-margin-top: 120px;
+    }
+    footer .insta-link,
+    footer .btn-whatsapp {
+      margin-top: 18px;
+    }
+
+    /* STATS */
+    .stats {
+      background: var(--red);
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .stat-item {
+      padding: 20px 40px;
+      text-align: center;
+      border-right: 1px solid rgba(255,255,255,0.15);
+      flex: 1;
+      min-width: 120px;
+    }
+    .stat-item:last-child { border-right: none; }
+
+    .stat-val {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--gold2);
+    }
+
+    .stat-lbl {
+      margin-top: 3px;
+      font-size: 9px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.6);
+    }
+
+    /* SECTION HEADER */
+    .sec-head {
+      text-align: center;
+      padding: 70px 20px 44px;
+    }
+
+    .sec-eyebrow {
+      font-size: 10px;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+
+    .sec-head h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(34px, 5vw, 58px);
+      font-weight: 700;
+    }
+
+    .sec-head p {
+      margin-top: 12px;
+      font-size: 14px;
+      color: var(--muted);
+      max-width: 460px;
+      margin-inline: auto;
+      line-height: 1.7;
+    }
+
+    /* ── PRODUCTS ── */
+    .products-section { background: var(--dark2); }
+
+    /* Desktop: 3 equal columns */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 3px;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 32px 80px;
+    }
+
+    /* Tablet */
+    @media (max-width: 960px) {
+      .products-grid {
+        grid-template-columns: 1fr;   /* stack on mobile */
+        max-width: 480px;
+        padding: 0 16px 60px;
+      }
+    }
+
+    .p-card {
+      background: var(--dark);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    /* Fixed image container — same height across all cards */
+    .p-card-img {
+      position: relative;
+      width: 100%;
+      padding-top: 66%;   /* 3:2 aspect ratio — works on any screen */
+      overflow: hidden;
+      background: #0d0d0d;
+      flex-shrink: 0;
+    }
+
+    .p-card-img img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      transition: transform 0.55s ease, filter 0.4s ease;
+      filter: brightness(0.9) saturate(1.1);
+    }
+
+    .p-card:hover .p-card-img img {
+      transform: scale(1.07);
+      filter: brightness(0.72) saturate(1.3);
+    }
+
+    .p-badge {
+      position: absolute;
+      top: 12px; left: 12px;
+      background: var(--red);
+      color: #fff;
+      font-size: 9px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 5px 10px;
+      border-radius: 2px;
+      z-index: 2;
+    }
+
+    .p-stars {
+      position: absolute;
+      top: 12px; right: 12px;
+      background: rgba(0,0,0,0.7);
+      color: var(--gold2);
+      font-size: 12px;
+      padding: 4px 9px;
+      border-radius: 2px;
+      backdrop-filter: blur(4px);
+      z-index: 2;
+    }
+
+    .p-card-body {
+      padding: 20px 22px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+
+    .p-card-body h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    .p-desc {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.65;
+      flex: 1;
+    }
+
+    .p-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 14px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .p-price {
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--gold);
+      line-height: 1;
+    }
+    .p-price sub {
+      font-size: 12px;
+      font-weight: 400;
+      color: rgba(255,255,255,0.35);
+      vertical-align: middle;
+    }
+
+    .p-btn {
+      background: var(--red);
+      color: #fff;
+      border: none;
+      padding: 10px 18px;
+      font-family: 'Outfit', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      border-radius: 2px;
+      cursor: pointer;
+      transition: background 0.25s;
+      white-space: nowrap;
+    }
+    .p-btn:hover { background: var(--red2); }
+
+    /* WHY US */
+    .why-section { background: var(--dark); }
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 3px;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 32px 80px;
+    }
+
+    @media (max-width: 800px) {
+      .why-grid { grid-template-columns: 1fr 1fr; padding: 0 16px 60px; }
+    }
+
+    .why-card {
+      background: var(--dark3);
+      padding: 34px 24px;
+      text-align: center;
+      transition: background 0.3s;
+    }
+    .why-card:hover { background: #2e2e2e; }
+
+    .why-icon { font-size: 32px; margin-bottom: 12px; }
+
+    .why-card h4 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 19px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .why-card p { font-size: 13px; color: var(--muted); line-height: 1.7; }
+
+    /* ORDER */
+    .order-section {
+      background: linear-gradient(135deg, #6b0000 0%, #2a0000 100%);
+      padding: 80px 20px;
+    }
+
+    .order-wrap { max-width: 680px; margin: 0 auto; }
+
+    .order-section .sec-head { padding: 0 0 40px; }
+    .order-section .sec-head h2 { color: #fff; }
+    .order-section .sec-head p { color: rgba(255,255,255,0.5); }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    @media (max-width: 560px) { .form-row { grid-template-columns: 1fr; } }
+
+    .f-group { display: flex; flex-direction: column; gap: 7px; }
+    .f-group.full { grid-column: 1 / -1; }
+
+    .f-group label {
+      font-size: 10px;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.5);
+    }
+
+    .f-group input,
+    .f-group select,
+    .f-group textarea {
+      background: rgba(255,255,255,0.09);
+      border: 1px solid rgba(255,255,255,0.18);
+      color: #fff;
+      padding: 13px 15px;
+      border-radius: 3px;
+      font-family: 'Outfit', sans-serif;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.3s, background 0.3s;
+      width: 100%;
+    }
+
+    .f-group input::placeholder,
+    .f-group textarea::placeholder { color: rgba(255,255,255,0.28); }
+
+    .f-group input:focus,
+    .f-group select:focus,
+    .f-group textarea:focus {
+      border-color: var(--gold2);
+      background: rgba(255,255,255,0.13);
+    }
+
+    .f-group select option { background: #2a0000; }
+    .f-group textarea { resize: vertical; min-height: 96px; }
+
+    .order-submit {
+      margin-top: 22px;
+      width: 100%;
+      padding: 17px;
+      background: var(--gold);
+      color: var(--dark);
+      border: none;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 19px;
+      font-weight: 700;
+      border-radius: 3px;
+      cursor: pointer;
+      transition: background 0.25s, transform 0.2s;
+    }
+    .order-submit:hover { background: var(--gold2); transform: translateY(-2px); }
+
+    /* FOOTER */
+    footer {
+      background: #0a0a0a;
+      padding: 48px 20px;
+      text-align: center;
+    }
+
+    .foot-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--gold2);
+      margin-bottom: 8px;
+    }
+
+    .foot-tag {
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.28);
+      margin-bottom: 24px;
+    }
+
+    .foot-nav {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .foot-nav a {
+      color: rgba(255,255,255,0.4);
+      text-decoration: none;
+      font-size: 11px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      transition: color 0.3s;
+    }
+    .foot-nav a:hover { color: #fff; }
+
+    .insta-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+      color: #fff;
+      padding: 11px 26px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      transition: opacity 0.3s, transform 0.2s;
+    }
+    .insta-link:hover { opacity: 0.88; transform: scale(1.03); }
+
+    .foot-copy { margin-top: 26px; font-size: 11px; color: rgba(255,255,255,0.16); }
+
+    /* TOAST */
+    .toast {
+      position: fixed;
+      bottom: 24px; right: 20px;
+      left: 20px;
+      max-width: 360px;
+      margin: 0 auto;
+      background: #1a1a1a;
+      border-left: 4px solid var(--gold2);
+      color: #fff;
+      padding: 14px 18px;
+      border-radius: 3px;
+      font-size: 14px;
+      z-index: 9999;
+      transform: translateY(80px);
+      opacity: 0;
+      transition: all 0.4s ease;
+      box-shadow: 0 8px 28px rgba(0,0,0,0.6);
+      pointer-events: none;
+    }
+
+    @media (min-width: 480px) {
+      .toast { left: auto; max-width: 320px; }
+    }
+
+    .toast.show { transform: translateY(0); opacity: 1; }
+
+    /* SCROLL REVEAL */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Fresh Meat Shop</div>
+  <ul class="nav-links">
+    <li><a href="#products">Menu</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#order">Order</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Est. 2020 &nbsp;·&nbsp; Premium Quality</div>
+    <h1>Fresh<em>Meat Shop</em></h1>
+    <p class="hero-tagline">Fresh &nbsp;·&nbsp; Hygienic &nbsp;·&nbsp; Delivered to Your Door</p>
+    <div class="hero-actions">
+      <a href="#order" class="btn-red">Order Now</a>
+      <a href="#products" class="btn-outline">View Menu</a>
+     
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat-item reveal">
+    <div class="stat-val">4,200+</div>
+    <div class="stat-lbl">Happy Customers</div>
+  </div>
+  <div class="stat-item reveal">
+    <div class="stat-val">Daily</div>
+    <div class="stat-lbl">Fresh Stock</div>
+  </div>
+  <div class="stat-item reveal">
+    <div class="stat-val">60 Min</div>
+    <div class="stat-lbl">Fast Delivery</div>
+  </div>
+  <div class="stat-item reveal">
+    <div class="stat-val">100%</div>
+    <div class="stat-lbl">Halal Certified</div>
+  </div>
+</div>
+
+<!-- PRODUCTS -->
+<section class="products-section" id="products">
+  <div class="sec-head">
+    <div class="sec-eyebrow">Our Selection</div>
+    <h2>Fresh Cuts, Every Day</h2>
+    <p>Sourced from trusted farms. Cut fresh each morning. Delivered the same day.</p>
+  </div>
+
+  <div class="products-grid">
+
+    <!-- CHICKEN -->
+    <div class="p-card reveal">
+      <div class="p-card-img">
+        <div class="p-badge">Best Seller</div>
+        <div class="p-stars">★ 4.9</div>
+        <img
+          src="https://images.unsplash.com/photo-1604503468506-a8da13d82791?w=700&h=480&fit=crop&q=85"
+          alt="Fresh Chicken"
+          onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1587593810167-a84920ea0781?w=700&h=480&fit=crop&q=85'"
+        />
+      </div>
+      <div class="p-card-body">
+        <h3>Fresh Chicken</h3>
+        <p class="p-desc">Free-range, tender cuts. Cleaned and dressed fresh daily. Perfect for curries, grills, and roasts.</p>
+        <div class="p-footer">
+          <div class="p-price">₹220 <sub>/ kg</sub></div>
+          <button class="p-btn" onclick="pick('Fresh Chicken')">Add to Order</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MUTTON -->
+    <div class="p-card reveal">
+      <div class="p-card-img">
+        <div class="p-badge">Premium</div>
+        <div class="p-stars">★ 4.7</div>
+        <img
+          src="https://images.unsplash.com/photo-1529692236671-f1f6cf9683ba?w=700&h=480&fit=crop&q=85"
+          alt="Fresh Mutton"
+          onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1544025162-d76694265947?w=700&h=480&fit=crop&q=85'"
+        />
+      </div>
+      <div class="p-card-body">
+        <h3>Fresh Mutton</h3>
+        <p class="p-desc">Rich, flavourful cuts from premium sheep. Ideal for biryani, korma, and slow-cooked gravies.</p>
+        <div class="p-footer">
+          <div class="p-price">₹750 <sub>/ kg</sub></div>
+          <button class="p-btn" onclick="pick('Fresh Mutton')">Add to Order</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- FISH -->
+    <div class="p-card reveal">
+      <div class="p-card-img">
+        <div class="p-badge">Daily Fresh</div>
+        <div class="p-stars">★ 4.9</div>
+        <img
+          src="https://images.unsplash.com/photo-1510130387422-82bed34b37e9?w=700&h=480&fit=crop&q=85"
+          alt="Fresh Fish"
+          onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1535556116002-6281ff3e9f36?w=700&h=480&fit=crop&q=85'"
+        />
+      </div>
+      <div class="p-card-body">
+        <h3>Fresh Fish</h3>
+        <p class="p-desc">Straight from the catch. Cleaned, scaled, and ready to cook.</p>
+        <div class="p-footer">
+          <div class="p-price">₹350 <sub>/ kg</sub></div>
+          <button class="p-btn" onclick="pick('Fresh Fish')">Add to Order</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="why-section" id="why">
+  <div class="sec-head">
+    <div class="sec-eyebrow">Why Choose Us</div>
+    <h2>Quality You Can Trust</h2>
+  </div>
+  <div class="why-grid">
+    <div class="why-card reveal">
+      <div class="why-icon">🧊</div>
+      <h4>Cold Chain</h4>
+      <p>Maintained at optimal temperature from source to your doorstep.</p>
+    </div>
+    <div class="why-card reveal">
+      <div class="why-icon">⚡</div>
+      <h4>60-Min Delivery</h4>
+      <p>Order before noon and get it delivered same day, guaranteed.</p>
+    </div>
+    <div class="why-card reveal">
+      <div class="why-icon">✅</div>
+      <h4>Halal Certified</h4>
+      <p>All products are certified halal and hygienically processed.</p>
+    </div>
+    <div class="why-card reveal">
+      <div class="why-icon">🌿</div>
+      <h4>No Preservatives</h4>
+      <p>100% natural. No artificial additives or colour. Just pure meat.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ORDER -->
+<section class="order-section" id="order">
+  <div class="order-wrap">
+    <div class="sec-head">
+      <div class="sec-eyebrow">Place Your Order</div>
+      <h2>Ready to Order?</h2>
+      <p>Fill in the details and we'll get your fresh order to you fast.</p>
+    </div>
+    <div class="form-row">
+      <div class="f-group">
+        <label>Your Name</label>
+        <input type="text" id="fname" placeholder="Enter your name"/>
+      </div>
+      <div class="f-group">
+        <label>Phone Number</label>
+        <input type="tel" id="fphone" placeholder="+91 XXXXX XXXXX"/>
+      </div>
+      <div class="f-group">
+        <label>Select Product</label>
+        <select id="fproduct">
+          <option>Fresh Chicken</option>
+          <option>Fresh Mutton</option>
+          <option>Fresh Fish</option>
+        </select>
+      </div>
+      <div class="f-group">
+        <label>Quantity (kg)</label>
+        <input type="number" id="fqty" min="1" value="1"/>
+      </div>
+      <div class="f-group full">
+        <label>Delivery Address</label>
+        <textarea id="faddress" placeholder="House no., Street, Area, City..."></textarea>
+      </div>
+    </div>
+    <button class="order-submit" onclick="placeOrder()">🛒 Confirm Order</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<div id="contact-anchor"></div>
+<footer id="contact">
+  <div class="foot-logo">Fresh Meat Shop</div>
+  <p class="foot-tag">Fresh · Hygienic · Fast Delivery</p>
+  <nav class="foot-nav">
+    <a href="#">Home</a>
+    <a href="#products">Menu</a>
+    <a href="#order">Order</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <a class="insta-link" href="https://www.instagram.com/reyan__farooq/?hl=en" target="_blank" rel="noopener noreferrer">
+    📸 &nbsp; Visit Our Instagram
+  </a>
+  <a class="btn-whatsapp" href="https://wa.me/917889767498?text=Hello%20Fresh%20Meat%20Shop%20Team%2C%20I%20have%20a%20question%20about%20my%20order." target="_blank" rel="noopener noreferrer">
+    💬 &nbsp; Contact on WhatsApp
+  </a>
+  <p class="foot-copy">© 2025 Fresh Meat Shop. All rights reserved.</p>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  // Scroll reveal
+  const ro = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => ro.observe(el));
+
+  document.querySelectorAll('a[href="#contact"]').forEach(link => {
+    link.addEventListener('click', function(event) {
+      event.preventDefault();
+      const target = document.getElementById('contact') || document.getElementById('contact-anchor');
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+
+  function pick(name) {
+    document.getElementById('fproduct').value = name;
+    document.getElementById('order').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  function placeOrder() {
+    const n = document.getElementById('fname').value.trim();
+    const p = document.getElementById('fphone').value.trim();
+    const a = document.getElementById('faddress').value.trim();
+    if (!n || !p || !a) { showToast('⚠️  Please fill in all required fields.'); return; }
+    showToast('✅  Order placed! We\'ll call you to confirm.');
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 3600);
+  }
+</script>
+</body>
+</html>
