@@ -1,950 +1,710 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Fresh Meat Shop</title>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700;800&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet"/>
-  <style>
-    :root {
-      --red:   #8B0000;
-      --red2:  #C0392B;
-      --red3:  #E74C3C;
-      --gold:  #C9963A;
-      --gold2: #E8B84B;
-      --dark:  #111;
-      --dark2: #1C1C1C;
-      --dark3: #272727;
-      --muted: rgba(255,255,255,0.45);
-      --cream: #F8F1E7;
-    }
-
-    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
-    html { scroll-behavior: smooth; }
-
-    body {
-      font-family: 'Outfit', sans-serif;
-      background: var(--dark);
-      color: var(--cream);
-      overflow-x: hidden;
-    }
-
-    /* NAV */
-    nav {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      z-index: 100;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 16px 40px;
-      background: rgba(0,0,0,0.88);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid rgba(255,255,255,0.06);
-    }
-
-    .nav-logo {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 20px;
-      font-weight: 700;
-      color: var(--gold2);
-      white-space: nowrap;
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 28px;
-      list-style: none;
-    }
-
-    .nav-links a {
-      text-decoration: none;
-      color: rgba(255,255,255,0.65);
-      font-size: 12px;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      transition: color 0.3s;
-    }
-    .nav-links a:hover { color: var(--gold2); }
-
-    @media (max-width: 600px) {
-      nav { padding: 14px 20px; }
-      .nav-links { gap: 16px; }
-      .nav-links a { font-size: 10px; letter-spacing: 1px; }
-    }
-
-    /* HERO */
-    .hero {
-      position: relative;
-      height: 100vh;
-      min-height: 500px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      overflow: hidden;
-    }
-
-    .hero-bg {
-      position: absolute;
-      inset: 0;
-      /* reliable picsum image - always loads */
-      background-image: url('https://images.unsplash.com/photo-1529692236671-f1f6cf9683ba?w=1600&q=80&fit=crop');
-      background-size: cover;
-      background-position: center;
-      filter: brightness(0.22) saturate(1.4);
-      animation: bgZoom 20s ease-in-out infinite alternate;
-    }
-
-    @keyframes bgZoom {
-      from { transform: scale(1.04); }
-      to   { transform: scale(1.10); }
-    }
-
-    .hero-overlay {
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(ellipse at center, rgba(139,0,0,0.15) 0%, rgba(0,0,0,0.55) 100%);
-    }
-
-    .hero-content {
-      position: relative;
-      z-index: 2;
-      padding: 0 20px;
-      max-width: 760px;
-    }
-
-    .hero-eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      color: var(--gold);
-      font-size: 10px;
-      letter-spacing: 5px;
-      text-transform: uppercase;
-      margin-bottom: 22px;
-      opacity: 0;
-      animation: riseIn 0.9s ease 0.3s forwards;
-    }
-
-    .hero-eyebrow::before,
-    .hero-eyebrow::after {
-      content: '';
-      width: 32px; height: 1px;
-      background: var(--gold);
-      opacity: 0.6;
-    }
-
-    .hero h1 {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(48px, 11vw, 108px);
-      font-weight: 800;
-      line-height: 0.92;
-      letter-spacing: -1px;
-      opacity: 0;
-      animation: riseIn 0.9s ease 0.5s forwards;
-    }
-
-    .hero h1 em {
-      display: block;
-      font-style: normal;
-      color: var(--red3);
-    }
-
-    .hero-tagline {
-      margin-top: 22px;
-      font-size: 13px;
-      font-weight: 300;
-      letter-spacing: 3px;
-      text-transform: uppercase;
-      color: rgba(255,255,255,0.5);
-      opacity: 0;
-      animation: riseIn 0.9s ease 0.7s forwards;
-    }
-
-    .hero-support {
-      margin-top: 18px;
-      font-size: 12px;
-      color: rgba(255,255,255,0.55);
-      letter-spacing: 1px;
-      max-width: 520px;
-      margin-inline: auto;
-      line-height: 1.8;
-    }
-
-    .hero-actions {
-      margin-top: 38px;
-      display: flex;
-      gap: 12px;
-      justify-content: center;
-      flex-wrap: wrap;
-      opacity: 0;
-      animation: riseIn 0.9s ease 0.9s forwards;
-    }
-
-    @keyframes riseIn {
-      from { opacity:0; transform:translateY(22px); }
-      to   { opacity:1; transform:translateY(0); }
-    }
-
-    .btn-red {
-      background: var(--red);
-      color: #fff;
-      padding: 13px 32px;
-      border-radius: 3px;
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      text-decoration: none;
-      border: none;
-      cursor: pointer;
-      transition: background 0.25s, transform 0.2s;
-    }
-    .btn-red:hover { background: var(--red2); transform: translateY(-2px); }
-
-    .btn-outline {
-      background: transparent;
-      color: #fff;
-      padding: 13px 32px;
-      border-radius: 3px;
-      font-size: 12px;
-      font-weight: 500;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      text-decoration: none;
-      border: 1px solid rgba(255,255,255,0.3);
-      cursor: pointer;
-      transition: border-color 0.25s, transform 0.2s;
-    }
-    .btn-outline:hover { border-color: #fff; transform: translateY(-2px); }
-
-    .btn-whatsapp {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      background: #25D366;
-      color: #111;
-      padding: 13px 28px;
-      border-radius: 3px;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      text-decoration: none;
-      border: none;
-      cursor: pointer;
-      transition: transform 0.2s, opacity 0.2s;
-    }
-    .btn-whatsapp:hover { opacity: 0.95; transform: translateY(-2px); }
-
-    .insta-link {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      background: linear-gradient(135deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
-      color: #111;
-      padding: 14px 18px;
-      border-radius: 999px;
-      text-decoration: none;
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 1.5px;
-      transition: opacity 0.2s, transform 0.2s;
-    }
-    .insta-link:hover { opacity: 0.95; transform: translateY(-2px); }
-
-    .whatsapp-float {
-      position: fixed;
-      right: 18px;
-      bottom: 18px;
-      z-index: 999;
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      background: #25D366;
-      color: #111;
-      padding: 14px 18px;
-      border-radius: 999px;
-      text-decoration: none;
-      font-size: 13px;
-      font-weight: 700;
-      box-shadow: 0 18px 40px rgba(0,0,0,0.2);
-      transition: transform 0.2s, box-shadow 0.25s;
-    }
-    .whatsapp-float:hover { transform: translateY(-3px); box-shadow: 0 22px 48px rgba(0,0,0,0.24); }
-
-    html { scroll-padding-top: 110px; }
-    #contact-anchor {
-      display: block;
-      position: relative;
-      top: -110px;
-      visibility: hidden;
-    }
-    footer#contact {
-      scroll-margin-top: 120px;
-    }
-    footer .insta-link,
-    footer .btn-whatsapp {
-      margin-top: 18px;
-    }
-
-    /* STATS */
-    .stats {
-      background: var(--red);
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-    }
-
-    .stat-item {
-      padding: 20px 40px;
-      text-align: center;
-      border-right: 1px solid rgba(255,255,255,0.15);
-      flex: 1;
-      min-width: 120px;
-    }
-    .stat-item:last-child { border-right: none; }
-
-    .stat-val {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 26px;
-      font-weight: 700;
-      color: var(--gold2);
-    }
-
-    .stat-lbl {
-      margin-top: 3px;
-      font-size: 9px;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      color: rgba(255,255,255,0.6);
-    }
-
-    /* SECTION HEADER */
-    .sec-head {
-      text-align: center;
-      padding: 70px 20px 44px;
-    }
-
-    .sec-eyebrow {
-      font-size: 10px;
-      letter-spacing: 5px;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 12px;
-    }
-
-    .sec-head h2 {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(34px, 5vw, 58px);
-      font-weight: 700;
-    }
-
-    .sec-head p {
-      margin-top: 12px;
-      font-size: 14px;
-      color: var(--muted);
-      max-width: 460px;
-      margin-inline: auto;
-      line-height: 1.7;
-    }
-
-    /* ── PRODUCTS ── */
-    .products-section { background: var(--dark2); }
-
-    /* Desktop: 3 equal columns */
-    .products-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 3px;
-      max-width: 1240px;
-      margin: 0 auto;
-      padding: 0 32px 80px;
-    }
-
-    /* Tablet */
-    @media (max-width: 960px) {
-      .products-grid {
-        grid-template-columns: 1fr;   /* stack on mobile */
-        max-width: 480px;
-        padding: 0 16px 60px;
-      }
-    }
-
-    .p-card {
-      background: var(--dark);
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-    }
-
-    /* Fixed image container — same height across all cards */
-    .p-card-img {
-      position: relative;
-      width: 100%;
-      padding-top: 66%;   /* 3:2 aspect ratio — works on any screen */
-      overflow: hidden;
-      background: #0d0d0d;
-      flex-shrink: 0;
-    }
-
-    .p-card-img img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center;
-      display: block;
-      transition: transform 0.55s ease, filter 0.4s ease;
-      filter: brightness(0.9) saturate(1.1);
-    }
-
-    .p-card:hover .p-card-img img {
-      transform: scale(1.07);
-      filter: brightness(0.72) saturate(1.3);
-    }
-
-    .p-badge {
-      position: absolute;
-      top: 12px; left: 12px;
-      background: var(--red);
-      color: #fff;
-      font-size: 9px;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      padding: 5px 10px;
-      border-radius: 2px;
-      z-index: 2;
-    }
-
-    .p-stars {
-      position: absolute;
-      top: 12px; right: 12px;
-      background: rgba(0,0,0,0.7);
-      color: var(--gold2);
-      font-size: 12px;
-      padding: 4px 9px;
-      border-radius: 2px;
-      backdrop-filter: blur(4px);
-      z-index: 2;
-    }
-
-    .p-card-body {
-      padding: 20px 22px 22px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      flex: 1;
-    }
-
-    .p-card-body h3 {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 22px;
-      font-weight: 700;
-    }
-
-    .p-desc {
-      font-size: 13px;
-      color: var(--muted);
-      line-height: 1.65;
-      flex: 1;
-    }
-
-    .p-footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-top: 14px;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .p-price {
-      font-size: 26px;
-      font-weight: 700;
-      color: var(--gold);
-      line-height: 1;
-    }
-    .p-price sub {
-      font-size: 12px;
-      font-weight: 400;
-      color: rgba(255,255,255,0.35);
-      vertical-align: middle;
-    }
-
-    .p-btn {
-      background: var(--red);
-      color: #fff;
-      border: none;
-      padding: 10px 18px;
-      font-family: 'Outfit', sans-serif;
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      border-radius: 2px;
-      cursor: pointer;
-      transition: background 0.25s;
-      white-space: nowrap;
-    }
-    .p-btn:hover { background: var(--red2); }
-
-    /* WHY US */
-    .why-section { background: var(--dark); }
-
-    .why-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 3px;
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 0 32px 80px;
-    }
-
-    @media (max-width: 800px) {
-      .why-grid { grid-template-columns: 1fr 1fr; padding: 0 16px 60px; }
-    }
-
-    .why-card {
-      background: var(--dark3);
-      padding: 34px 24px;
-      text-align: center;
-      transition: background 0.3s;
-    }
-    .why-card:hover { background: #2e2e2e; }
-
-    .why-icon { font-size: 32px; margin-bottom: 12px; }
-
-    .why-card h4 {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 19px;
-      font-weight: 700;
-      margin-bottom: 8px;
-    }
-
-    .why-card p { font-size: 13px; color: var(--muted); line-height: 1.7; }
-
-    /* ORDER */
-    .order-section {
-      background: linear-gradient(135deg, #6b0000 0%, #2a0000 100%);
-      padding: 80px 20px;
-    }
-
-    .order-wrap { max-width: 680px; margin: 0 auto; }
-
-    .order-section .sec-head { padding: 0 0 40px; }
-    .order-section .sec-head h2 { color: #fff; }
-    .order-section .sec-head p { color: rgba(255,255,255,0.5); }
-
-    .form-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
-    }
-
-    @media (max-width: 560px) { .form-row { grid-template-columns: 1fr; } }
-
-    .f-group { display: flex; flex-direction: column; gap: 7px; }
-    .f-group.full { grid-column: 1 / -1; }
-
-    .f-group label {
-      font-size: 10px;
-      letter-spacing: 2.5px;
-      text-transform: uppercase;
-      color: rgba(255,255,255,0.5);
-    }
-
-    .f-group input,
-    .f-group select,
-    .f-group textarea {
-      background: rgba(255,255,255,0.09);
-      border: 1px solid rgba(255,255,255,0.18);
-      color: #fff;
-      padding: 13px 15px;
-      border-radius: 3px;
-      font-family: 'Outfit', sans-serif;
-      font-size: 14px;
-      outline: none;
-      transition: border-color 0.3s, background 0.3s;
-      width: 100%;
-    }
-
-    .f-group input::placeholder,
-    .f-group textarea::placeholder { color: rgba(255,255,255,0.28); }
-
-    .f-group input:focus,
-    .f-group select:focus,
-    .f-group textarea:focus {
-      border-color: var(--gold2);
-      background: rgba(255,255,255,0.13);
-    }
-
-    .f-group select option { background: #2a0000; }
-    .f-group textarea { resize: vertical; min-height: 96px; }
-
-    .order-submit {
-      margin-top: 22px;
-      width: 100%;
-      padding: 17px;
-      background: var(--gold);
-      color: var(--dark);
-      border: none;
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 19px;
-      font-weight: 700;
-      border-radius: 3px;
-      cursor: pointer;
-      transition: background 0.25s, transform 0.2s;
-    }
-    .order-submit:hover { background: var(--gold2); transform: translateY(-2px); }
-
-    /* FOOTER */
-    footer {
-      background: #0a0a0a;
-      padding: 48px 20px;
-      text-align: center;
-    }
-
-    .foot-logo {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 26px;
-      font-weight: 800;
-      color: var(--gold2);
-      margin-bottom: 8px;
-    }
-
-    .foot-tag {
-      font-size: 11px;
-      letter-spacing: 3px;
-      text-transform: uppercase;
-      color: rgba(255,255,255,0.28);
-      margin-bottom: 24px;
-    }
-
-    .foot-nav {
-      display: flex;
-      justify-content: center;
-      gap: 24px;
-      flex-wrap: wrap;
-      margin-bottom: 24px;
-    }
-
-    .foot-nav a {
-      color: rgba(255,255,255,0.4);
-      text-decoration: none;
-      font-size: 11px;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      transition: color 0.3s;
-    }
-    .foot-nav a:hover { color: #fff; }
-
-    .insta-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: linear-gradient(135deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
-      color: #fff;
-      padding: 11px 26px;
-      border-radius: 30px;
-      text-decoration: none;
-      font-size: 13px;
-      font-weight: 500;
-      transition: opacity 0.3s, transform 0.2s;
-    }
-    .insta-link:hover { opacity: 0.88; transform: scale(1.03); }
-
-    .foot-copy { margin-top: 26px; font-size: 11px; color: rgba(255,255,255,0.16); }
-
-    /* TOAST */
-    .toast {
-      position: fixed;
-      bottom: 24px; right: 20px;
-      left: 20px;
-      max-width: 360px;
-      margin: 0 auto;
-      background: #1a1a1a;
-      border-left: 4px solid var(--gold2);
-      color: #fff;
-      padding: 14px 18px;
-      border-radius: 3px;
-      font-size: 14px;
-      z-index: 9999;
-      transform: translateY(80px);
-      opacity: 0;
-      transition: all 0.4s ease;
-      box-shadow: 0 8px 28px rgba(0,0,0,0.6);
-      pointer-events: none;
-    }
-
-    @media (min-width: 480px) {
-      .toast { left: auto; max-width: 320px; }
-    }
-
-    .toast.show { transform: translateY(0); opacity: 1; }
-
-    /* SCROLL REVEAL */
-    .reveal {
-      opacity: 0;
-      transform: translateY(24px);
-      transition: opacity 0.6s ease, transform 0.6s ease;
-    }
-    .reveal.visible { opacity: 1; transform: translateY(0); }
-  </style>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Fresh Meat Shop — Fresh Chicken, Mutton &amp; Fish</title>
+<meta name="description" content="Order fresh chicken, mutton and fish by weight. Build your order and send it on WhatsApp."/>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700;800&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --red:#8B0000;--red2:#C0392B;--red3:#E74C3C;--gold:#C9963A;--gold2:#E8B84B;
+  --dark:#111;--dark2:#1C1C1C;--dark3:#272727;--muted:rgba(255,255,255,.55);
+  --cream:#F8F1E7;--green:#25D366;--radius:14px;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:92px}
+body{font-family:'Outfit',sans-serif;background:var(--dark);color:var(--cream);overflow-x:hidden}
+::selection{background:var(--gold);color:#111}
+img{max-width:100%}
+button{font-family:inherit}
+:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:15px 40px;background:rgba(8,8,8,.82);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.07);transition:padding .3s,background .3s}
+nav.scrolled{padding:10px 40px;background:rgba(8,8,8,.96);box-shadow:0 12px 34px rgba(0,0,0,.45)}
+.nav-logo{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:700;color:var(--gold2);white-space:nowrap;text-decoration:none}
+.nav-logo span{color:var(--red3)}
+.nav-links{display:flex;gap:28px;list-style:none}
+.nav-links a{position:relative;text-decoration:none;color:rgba(255,255,255,.68);font-size:12px;letter-spacing:2px;text-transform:uppercase;padding:6px 0;transition:color .3s}
+.nav-links a::after{content:'';position:absolute;left:0;bottom:0;width:0;height:2px;background:var(--gold2);transition:width .3s}
+.nav-links a:hover{color:var(--gold2)}
+.nav-links a:hover::after{width:100%}
+.nav-actions{display:flex;align-items:center;gap:10px}
+.cart-btn{position:relative;display:inline-flex;align-items:center;gap:8px;background:var(--red);color:#fff;border:none;padding:10px 18px;border-radius:999px;font-size:12px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;cursor:pointer;transition:background .25s,transform .2s}
+.cart-btn:hover{background:var(--red2);transform:translateY(-1px)}
+.cart-count{background:var(--gold2);color:#111;min-width:22px;height:22px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;padding:0 6px}
+.cart-count.bump{animation:bump .45s ease}
+@keyframes bump{0%{transform:scale(1)}40%{transform:scale(1.45)}100%{transform:scale(1)}}
+.menu-toggle{display:none;background:transparent;border:1px solid rgba(255,255,255,.25);color:#fff;width:42px;height:42px;border-radius:10px;font-size:19px;cursor:pointer}
+
+/* HERO */
+.hero{position:relative;min-height:100svh;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;padding:120px 20px 80px}
+.hero-bg{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1529692236671-f1f6cf9683ba?w=1600&q=80&fit=crop') center/cover;filter:brightness(.24) saturate(1.35);animation:bgZoom 22s ease-in-out infinite alternate}
+@keyframes bgZoom{from{transform:scale(1.04)}to{transform:scale(1.12)}}
+.hero-overlay{position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(139,0,0,.18),rgba(0,0,0,.62) 78%),linear-gradient(to bottom,rgba(0,0,0,.35),transparent 35%,rgba(17,17,17,.92))}
+.hero-content{position:relative;z-index:2;max-width:820px}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:10px;color:var(--gold2);font-size:10px;letter-spacing:5px;text-transform:uppercase;margin-bottom:22px;animation:riseIn .9s ease .2s both}
+.hero-eyebrow::before,.hero-eyebrow::after{content:'';width:32px;height:1px;background:var(--gold);opacity:.7}
+.hero h1{font-family:'Cormorant Garamond',serif;font-size:clamp(54px,11vw,116px);font-weight:800;line-height:.92;letter-spacing:-1px;animation:riseIn .9s ease .4s both}
+.hero h1 em{display:block;font-style:normal;background:linear-gradient(92deg,var(--red3),var(--gold2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-tagline{margin-top:22px;font-size:13px;font-weight:300;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,.58);animation:riseIn .9s ease .6s both}
+.hero-support{margin:18px auto 0;font-size:15px;color:rgba(255,255,255,.68);max-width:560px;line-height:1.75;animation:riseIn .9s ease .7s both}
+.hero-actions{margin-top:36px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap;animation:riseIn .9s ease .85s both}
+@keyframes riseIn{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.btn-red,.btn-outline,.btn-whatsapp{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:14px 30px;border-radius:999px;font-size:12px;font-weight:700;letter-spacing:1.8px;text-transform:uppercase;text-decoration:none;border:none;cursor:pointer;transition:transform .2s,background .25s,border-color .25s,opacity .2s}
+.btn-red{background:linear-gradient(135deg,var(--red2),var(--red));color:#fff;box-shadow:0 14px 34px rgba(192,57,43,.35)}
+.btn-red:hover{transform:translateY(-2px)}
+.btn-outline{background:rgba(255,255,255,.05);color:#fff;border:1px solid rgba(255,255,255,.32);backdrop-filter:blur(6px)}
+.btn-outline:hover{border-color:#fff;transform:translateY(-2px)}
+.btn-whatsapp{background:var(--green);color:#0b2e1a}
+.btn-whatsapp:hover{transform:translateY(-2px);opacity:.95}
+.hero-chips{margin-top:34px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;animation:riseIn .9s ease 1s both}
+.hero-chip{background:rgba(0,0,0,.45);border:1px solid rgba(232,184,75,.35);backdrop-filter:blur(8px);border-radius:999px;padding:9px 16px;font-size:13px;color:rgba(255,255,255,.82)}
+.hero-chip strong{color:var(--gold2)}
+.scroll-hint{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);z-index:2;color:rgba(255,255,255,.45);font-size:10px;letter-spacing:3px;text-transform:uppercase;text-decoration:none;animation:hintFloat 2.2s ease-in-out infinite}
+@keyframes hintFloat{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,7px)}}
+
+/* TRUST STRIP */
+.stats{background:linear-gradient(90deg,#6b0000,var(--red),#6b0000);display:flex;justify-content:center;flex-wrap:wrap}
+.stat-item{padding:20px 34px;text-align:center;border-right:1px solid rgba(255,255,255,.14);flex:1;min-width:140px}
+.stat-item:last-child{border-right:none}
+.stat-val{font-family:'Cormorant Garamond',serif;font-size:25px;font-weight:700;color:var(--gold2)}
+.stat-lbl{margin-top:3px;font-size:9px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.62)}
+
+/* SECTIONS */
+.sec-head{text-align:center;padding:76px 20px 38px}
+.sec-eyebrow{font-size:10px;letter-spacing:5px;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
+.sec-head h2{font-family:'Cormorant Garamond',serif;font-size:clamp(36px,5vw,58px);font-weight:700;line-height:1.05}
+.sec-head p{margin:13px auto 0;font-size:14.5px;color:var(--muted);max-width:500px;line-height:1.75}
+
+/* FILTERS + PRODUCTS */
+.products-section{background:radial-gradient(900px 420px at 50% -80px,rgba(192,57,43,.16),transparent 65%),var(--dark2)}
+.filters{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;padding:0 20px 36px}
+.filter-btn{background:rgba(255,255,255,.05);color:rgba(255,255,255,.75);border:1px solid rgba(255,255,255,.16);padding:10px 22px;border-radius:999px;font-size:12px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;transition:all .25s}
+.filter-btn:hover{border-color:var(--gold);color:var(--gold2)}
+.filter-btn.active{background:var(--gold);border-color:var(--gold);color:#161006}
+.products-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;max-width:1240px;margin:0 auto;padding:0 32px 86px}
+.p-card{background:linear-gradient(180deg,#202020,#151515);border:1px solid rgba(255,255,255,.07);border-radius:var(--radius);display:flex;flex-direction:column;overflow:hidden;transition:transform .35s,border-color .35s,box-shadow .35s}
+.p-card:hover{transform:translateY(-6px);border-color:rgba(232,184,75,.4);box-shadow:0 26px 54px rgba(0,0,0,.5)}
+.p-card.hidden{display:none}
+.p-card-img{position:relative;width:100%;padding-top:64%;overflow:hidden;background:#0d0d0d;flex-shrink:0}
+.p-card-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s ease,filter .4s;filter:brightness(.92) saturate(1.12)}
+.p-card:hover .p-card-img img{transform:scale(1.08);filter:brightness(.78) saturate(1.3)}
+.p-badge{position:absolute;top:13px;left:13px;background:rgba(139,0,0,.92);color:#fff;font-size:9px;letter-spacing:2px;text-transform:uppercase;padding:6px 11px;border-radius:999px;z-index:2}
+.p-card-body{padding:22px;display:flex;flex-direction:column;gap:9px;flex:1}
+.p-cat{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--gold)}
+.p-card-body h3{font-family:'Cormorant Garamond',serif;font-size:27px;font-weight:700;line-height:1}
+.p-desc{font-size:13.5px;color:var(--muted);line-height:1.7;flex:1}
+.weight-label{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.42);margin-top:6px}
+.weight-row{display:flex;gap:8px;flex-wrap:wrap}
+.weight-btn{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.16);color:rgba(255,255,255,.78);padding:8px 14px;border-radius:999px;font-size:13px;font-weight:600;cursor:pointer;transition:all .22s}
+.weight-btn:hover{border-color:var(--gold)}
+.weight-btn.active{background:var(--gold);border-color:var(--gold);color:#161006}
+.p-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;flex-wrap:wrap}
+.p-price{font-size:27px;font-weight:700;color:var(--gold2);line-height:1}
+.p-price sub{font-size:12px;font-weight:400;color:rgba(255,255,255,.4);vertical-align:middle}
+.p-btn{background:linear-gradient(135deg,var(--red2),var(--red));color:#fff;border:none;padding:12px 19px;font-size:11px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;border-radius:999px;cursor:pointer;transition:transform .2s,box-shadow .25s;white-space:nowrap}
+.p-btn:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(192,57,43,.4)}
+.p-btn:active{transform:scale(.97)}
+
+/* WHY */
+.why-section{background:var(--dark)}
+.why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;max-width:1140px;margin:0 auto;padding:0 32px 86px}
+.why-card{background:linear-gradient(180deg,#242424,#1a1a1a);border:1px solid rgba(255,255,255,.06);border-radius:var(--radius);padding:34px 24px;text-align:center;transition:transform .3s,border-color .3s}
+.why-card:hover{transform:translateY(-5px);border-color:rgba(232,184,75,.35)}
+.why-icon{font-size:33px;margin-bottom:13px}
+.why-card h4{font-family:'Cormorant Garamond',serif;font-size:21px;font-weight:700;margin-bottom:8px}
+.why-card p{font-size:13px;color:var(--muted);line-height:1.72}
+</style>
 </head>
 <body>
+<style>
+/* ORDER */
+.order-section{background:radial-gradient(800px 400px at 85% 0,rgba(232,184,75,.13),transparent 60%),linear-gradient(135deg,#5c0000,#240000 72%);padding:84px 20px 92px}
+.order-wrap{max-width:1120px;margin:0 auto}
+.order-section .sec-head{padding:0 0 42px}
+.order-section .sec-head p{color:rgba(255,255,255,.55)}
+.order-layout{display:grid;grid-template-columns:1.08fr .92fr;gap:26px;align-items:start}
+.panel{background:rgba(0,0,0,.34);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:28px;backdrop-filter:blur(10px)}
+.panel h3{font-family:'Cormorant Garamond',serif;font-size:27px;margin-bottom:6px}
+.panel-sub{font-size:13px;color:rgba(255,255,255,.52);line-height:1.65;margin-bottom:22px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.f-group{display:flex;flex-direction:column;gap:7px}
+.f-group.full{grid-column:1/-1}
+.f-group label{font-size:10px;letter-spacing:2.4px;text-transform:uppercase;color:rgba(255,255,255,.55)}
+.f-group input,.f-group select,.f-group textarea{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);color:#fff;padding:13px 15px;border-radius:10px;font-family:'Outfit',sans-serif;font-size:14.5px;outline:none;transition:border-color .3s,background .3s;width:100%}
+.f-group input::placeholder,.f-group textarea::placeholder{color:rgba(255,255,255,.3)}
+.f-group input:focus,.f-group select:focus,.f-group textarea:focus{border-color:var(--gold2);background:rgba(255,255,255,.12)}
+.f-group .invalid{border-color:#ff6b5e!important;background:rgba(231,76,60,.1)}
+.f-group select option{background:#2a0000}
+.f-group textarea{resize:vertical;min-height:92px}
+.field-error{display:none;font-size:12px;color:#ff9a8f}
+.field-error.show{display:block}
+.manual-add{margin-top:22px;padding-top:22px;border-top:1px dashed rgba(255,255,255,.16)}
+.manual-grid{display:grid;grid-template-columns:1.4fr 1fr .8fr;gap:12px;align-items:end}
+.add-manual-btn{margin-top:14px;width:100%;padding:13px;background:transparent;border:1px solid var(--gold);color:var(--gold2);border-radius:999px;font-size:12px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;cursor:pointer;transition:all .25s}
+.add-manual-btn:hover{background:var(--gold);color:#161006}
 
-<!-- NAV -->
-<nav>
-  <div class="nav-logo">Fresh Meat Shop</div>
-  <ul class="nav-links">
+/* SUMMARY */
+.summary-panel{position:sticky;top:96px}
+.cart-empty{text-align:center;padding:30px 12px;color:rgba(255,255,255,.5);font-size:14px;line-height:1.7}
+.cart-empty .big{font-size:40px;display:block;margin-bottom:10px}
+.cart-line{display:grid;grid-template-columns:1fr auto;gap:6px 12px;padding:15px 0;border-bottom:1px solid rgba(255,255,255,.1)}
+.cart-line-name{font-weight:600;font-size:15px}
+.cart-line-meta{font-size:12.5px;color:rgba(255,255,255,.5);margin-top:2px}
+.cart-line-total{font-weight:700;color:var(--gold2);white-space:nowrap}
+.qty-controls{display:flex;align-items:center;gap:9px;margin-top:9px}
+.qty-btn{width:30px;height:30px;border-radius:999px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.06);color:#fff;font-size:16px;line-height:1;cursor:pointer;transition:all .2s}
+.qty-btn:hover{border-color:var(--gold2);color:var(--gold2)}
+.qty-val{min-width:20px;text-align:center;font-weight:700}
+.remove-btn{margin-left:6px;background:none;border:none;color:rgba(255,255,255,.45);font-size:12px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.remove-btn:hover{color:#ff9a8f}
+.summary-rows{margin-top:18px;display:grid;gap:9px;font-size:14px}
+.summary-row{display:flex;justify-content:space-between;color:rgba(255,255,255,.68)}
+.summary-row.grand{border-top:1px solid rgba(255,255,255,.16);padding-top:14px;margin-top:5px;font-size:19px;font-weight:700;color:#fff}
+.summary-row.grand span:last-child{color:var(--gold2)}
+.delivery-note{font-size:12px;color:rgba(255,255,255,.45);line-height:1.6}
+.order-submit{margin-top:22px;width:100%;padding:16px;background:var(--green);color:#0b2e1a;border:none;font-size:14px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;border-radius:999px;cursor:pointer;transition:transform .2s,opacity .2s,box-shadow .25s}
+.order-submit:hover{transform:translateY(-2px);box-shadow:0 16px 34px rgba(37,211,102,.28)}
+.order-submit:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
+.clear-btn{margin-top:11px;width:100%;padding:12px;background:transparent;border:1px solid rgba(255,255,255,.22);color:rgba(255,255,255,.72);border-radius:999px;font-size:12px;font-weight:600;letter-spacing:1.4px;text-transform:uppercase;cursor:pointer;transition:all .25s}
+.clear-btn:hover{border-color:#ff9a8f;color:#ff9a8f}
+.clear-btn:disabled{opacity:.4;cursor:not-allowed}
+
+/* FOOTER / FLOATS */
+footer{background:#0a0a0a;padding:54px 20px 40px;text-align:center}
+.foot-logo{font-family:'Cormorant Garamond',serif;font-size:29px;font-weight:800;color:var(--gold2);margin-bottom:8px}
+.foot-tag{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:26px}
+.foot-nav{display:flex;justify-content:center;gap:26px;flex-wrap:wrap;margin-bottom:28px}
+.foot-nav a{color:rgba(255,255,255,.45);text-decoration:none;font-size:11px;letter-spacing:1.6px;text-transform:uppercase;transition:color .3s}
+.foot-nav a:hover{color:#fff}
+.foot-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.insta-link{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);color:#fff;padding:13px 26px;border-radius:999px;text-decoration:none;font-size:13px;font-weight:600;transition:transform .2s,opacity .25s}
+.insta-link:hover{opacity:.9;transform:translateY(-2px)}
+.foot-copy{margin-top:30px;font-size:11px;color:rgba(255,255,255,.2)}
+.whatsapp-float{position:fixed;right:18px;bottom:18px;z-index:300;display:inline-flex;align-items:center;gap:9px;background:var(--green);color:#0b2e1a;padding:14px 19px;border-radius:999px;text-decoration:none;font-size:13px;font-weight:800;box-shadow:0 18px 42px rgba(0,0,0,.45);transition:transform .2s}
+.whatsapp-float:hover{transform:translateY(-3px)}
+.back-top{position:fixed;left:18px;bottom:18px;z-index:300;width:48px;height:48px;border-radius:999px;border:1px solid rgba(232,184,75,.5);background:rgba(10,10,10,.88);color:var(--gold2);font-size:19px;cursor:pointer;opacity:0;pointer-events:none;transform:translateY(12px);transition:all .3s}
+.back-top.show{opacity:1;pointer-events:auto;transform:none}
+
+/* TOAST */
+.toast{position:fixed;bottom:86px;right:20px;left:20px;max-width:380px;margin:0 auto;background:#1b1b1b;border:1px solid rgba(232,184,75,.4);border-left:4px solid var(--gold2);color:#fff;padding:15px 18px;border-radius:12px;font-size:14px;line-height:1.5;z-index:9999;transform:translateY(24px);opacity:0;transition:all .4s ease;box-shadow:0 18px 44px rgba(0,0,0,.65);pointer-events:none}
+.toast.success{border-left-color:var(--green)}
+.toast.error{border-left-color:var(--red3)}
+.toast.show{transform:none;opacity:1}
+@media(min-width:560px){.toast{left:auto;margin:0}}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .65s ease,transform .65s ease}
+.reveal.visible{opacity:1;transform:none}
+.reveal.d1{transition-delay:.08s}.reveal.d2{transition-delay:.16s}.reveal.d3{transition-delay:.24s}
+
+/* RESPONSIVE */
+@media(max-width:1020px){
+  .products-grid{grid-template-columns:1fr;max-width:520px;padding:0 18px 70px}
+  .why-grid{grid-template-columns:1fr 1fr;padding:0 18px 70px}
+  .order-layout{grid-template-columns:1fr}
+  .summary-panel{position:static}
+}
+@media(max-width:760px){
+  nav{padding:13px 18px}
+  nav.scrolled{padding:10px 18px}
+  .menu-toggle{display:inline-flex;align-items:center;justify-content:center}
+  .nav-links{position:absolute;top:100%;left:12px;right:12px;flex-direction:column;gap:0;background:rgba(12,12,12,.98);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:10px;opacity:0;pointer-events:none;transform:translateY(-8px);transition:all .28s;box-shadow:0 24px 50px rgba(0,0,0,.55)}
+  .nav-links.open{opacity:1;pointer-events:auto;transform:none}
+  .nav-links a{display:block;padding:13px 14px;font-size:13px}
+  .cart-btn{padding:10px 14px}
+  .cart-btn .cart-word{display:none}
+  .form-row,.manual-grid{grid-template-columns:1fr}
+  .panel{padding:22px 18px}
+  .stat-item{min-width:50%;border-bottom:1px solid rgba(255,255,255,.12)}
+  .whatsapp-float{padding:13px 16px}
+  .whatsapp-float .wa-word{display:none}
+}
+@media(max-width:520px){.why-grid{grid-template-columns:1fr}.hero{padding-top:104px}}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+
+<nav id="mainNav" aria-label="Main navigation">
+  <a class="nav-logo" href="#top">Fresh <span>Meat</span> Shop</a>
+  <ul class="nav-links" id="navLinks">
     <li><a href="#products">Menu</a></li>
     <li><a href="#why">Why Us</a></li>
     <li><a href="#order">Order</a></li>
     <li><a href="#contact">Contact</a></li>
   </ul>
+  <div class="nav-actions">
+    <button class="cart-btn" type="button" onclick="goToOrder()" aria-label="View your order">
+      🛒 <span class="cart-word">Order</span> <span class="cart-count" id="cartCount">0</span>
+    </button>
+    <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">☰</button>
+  </div>
 </nav>
 
-<!-- HERO -->
-<section class="hero">
+<section class="hero" id="top">
   <div class="hero-bg"></div>
   <div class="hero-overlay"></div>
   <div class="hero-content">
-    <div class="hero-eyebrow">Est. 2020 &nbsp;·&nbsp; Premium Quality</div>
+    <div class="hero-eyebrow">Premium Quality</div>
     <h1>Fresh<em>Meat Shop</em></h1>
-    <p class="hero-tagline">Fresh &nbsp;·&nbsp; Hygienic &nbsp;·&nbsp; Delivered to Your Door</p>
+    <p class="hero-tagline">Fresh · Hygienic · Delivered to Your Door</p>
+    <p class="hero-support">Choose chicken, mutton or fish by weight, build your order in seconds, and send it straight to us on WhatsApp.</p>
     <div class="hero-actions">
-      <a href="#order" class="btn-red">Order Now</a>
-      <a href="#products" class="btn-outline">View Menu</a>
-     
+      <a href="#products" class="btn-red">Shop Fresh Cuts</a>
+      <a href="#order" class="btn-outline">Build My Order</a>
+    </div>
+    <div class="hero-chips" aria-label="Current prices">
+      <span class="hero-chip">Chicken <strong>₹220/kg</strong></span>
+      <span class="hero-chip">Mutton <strong>₹750/kg</strong></span>
+      <span class="hero-chip">Fish <strong>₹350/kg</strong></span>
     </div>
   </div>
+  <a class="scroll-hint" href="#products">Scroll ↓</a>
 </section>
 
-<!-- STATS -->
 <div class="stats">
-  <div class="stat-item reveal">
-    <div class="stat-val">4,200+</div>
-    <div class="stat-lbl">Happy Customers</div>
-  </div>
-  <div class="stat-item reveal">
-    <div class="stat-val">Daily</div>
-    <div class="stat-lbl">Fresh Stock</div>
-  </div>
-  <div class="stat-item reveal">
-    <div class="stat-val">60 Min</div>
-    <div class="stat-lbl">Fast Delivery</div>
-  </div>
-  <div class="stat-item reveal">
-    <div class="stat-val">100%</div>
-    <div class="stat-lbl">Halal Certified</div>
-  </div>
+  <div class="stat-item reveal"><div class="stat-val">Cut Fresh</div><div class="stat-lbl">Prepared Daily</div></div>
+  <div class="stat-item reveal d1"><div class="stat-val">By Weight</div><div class="stat-lbl">500g · 1kg · 2kg</div></div>
+  <div class="stat-item reveal d2"><div class="stat-val">WhatsApp</div><div class="stat-lbl">Easy Ordering</div></div>
+  <div class="stat-item reveal d3"><div class="stat-val">Home</div><div class="stat-lbl">Delivery Available</div></div>
 </div>
 
-<!-- PRODUCTS -->
 <section class="products-section" id="products">
-  <div class="sec-head">
+  <div class="sec-head reveal">
     <div class="sec-eyebrow">Our Selection</div>
     <h2>Fresh Cuts, Every Day</h2>
-    <p>Sourced from trusted farms. Cut fresh each morning. Delivered the same day.</p>
+    <p>Pick a weight, add it to your order, and adjust quantities any time before sending.</p>
   </div>
 
-  <div class="products-grid">
+  <div class="filters" role="group" aria-label="Filter products">
+    <button class="filter-btn active" type="button" data-filter="all">All</button>
+    <button class="filter-btn" type="button" data-filter="chicken">🍗 Chicken</button>
+    <button class="filter-btn" type="button" data-filter="mutton">🥩 Mutton</button>
+    <button class="filter-btn" type="button" data-filter="fish">🐟 Fish</button>
+  </div>
 
-    <!-- CHICKEN -->
-    <div class="p-card reveal">
+  <div class="products-grid" id="productsGrid">
+    <article class="p-card reveal" data-category="chicken" data-product="Fresh Chicken">
       <div class="p-card-img">
-        <div class="p-badge">Best Seller</div>
-        <div class="p-stars">★ 4.9</div>
-        <img
-          src="https://images.unsplash.com/photo-1604503468506-a8da13d82791?w=700&h=480&fit=crop&q=85"
-          alt="Fresh Chicken"
-          onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1587593810167-a84920ea0781?w=700&h=480&fit=crop&q=85'"
-        />
+        <div class="p-badge">Chicken</div>
+        <img src="https://images.unsplash.com/photo-1604503468506-a8da13d82791?w=700&h=480&fit=crop&q=85" alt="Fresh Chicken" loading="lazy"
+          onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1587593810167-a84920ea0781?w=700&h=480&fit=crop&q=85'"/>
       </div>
       <div class="p-card-body">
+        <div class="p-cat">Poultry</div>
         <h3>Fresh Chicken</h3>
         <p class="p-desc">Free-range, tender cuts. Cleaned and dressed fresh daily. Perfect for curries, grills, and roasts.</p>
+        <div class="weight-label">Select weight</div>
+        <div class="weight-row" role="group" aria-label="Fresh Chicken weight">
+          <button class="weight-btn" type="button" data-weight="0.5">500g</button>
+          <button class="weight-btn active" type="button" data-weight="1">1 kg</button>
+          <button class="weight-btn" type="button" data-weight="2">2 kg</button>
+        </div>
         <div class="p-footer">
-          <div class="p-price">₹220 <sub>/ kg</sub></div>
-          <button class="p-btn" onclick="pick('Fresh Chicken')">Add to Order</button>
+          <div class="p-price" data-price-display>₹220 <sub>/ 1 kg</sub></div>
+          <button class="p-btn" type="button" onclick="pick('Fresh Chicken')">Add to Order</button>
         </div>
       </div>
-    </div>
+    </article>
 
-    <!-- MUTTON -->
-    <div class="p-card reveal">
+    <article class="p-card reveal d1" data-category="mutton" data-product="Fresh Mutton">
       <div class="p-card-img">
         <div class="p-badge">Premium</div>
-        <div class="p-stars">★ 4.7</div>
-        <img
-          src="https://images.unsplash.com/photo-1529692236671-f1f6cf9683ba?w=700&h=480&fit=crop&q=85"
-          alt="Fresh Mutton"
-          onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1544025162-d76694265947?w=700&h=480&fit=crop&q=85'"
-        />
+        <img src="https://images.unsplash.com/photo-1529692236671-f1f6cf9683ba?w=700&h=480&fit=crop&q=85" alt="Fresh Mutton" loading="lazy"
+          onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1544025162-d76694265947?w=700&h=480&fit=crop&q=85'"/>
       </div>
       <div class="p-card-body">
+        <div class="p-cat">Mutton</div>
         <h3>Fresh Mutton</h3>
         <p class="p-desc">Rich, flavourful cuts from premium sheep. Ideal for biryani, korma, and slow-cooked gravies.</p>
+        <div class="weight-label">Select weight</div>
+        <div class="weight-row" role="group" aria-label="Fresh Mutton weight">
+          <button class="weight-btn" type="button" data-weight="0.5">500g</button>
+          <button class="weight-btn active" type="button" data-weight="1">1 kg</button>
+          <button class="weight-btn" type="button" data-weight="2">2 kg</button>
+        </div>
         <div class="p-footer">
-          <div class="p-price">₹750 <sub>/ kg</sub></div>
-          <button class="p-btn" onclick="pick('Fresh Mutton')">Add to Order</button>
+          <div class="p-price" data-price-display>₹750 <sub>/ 1 kg</sub></div>
+          <button class="p-btn" type="button" onclick="pick('Fresh Mutton')">Add to Order</button>
         </div>
       </div>
-    </div>
+    </article>
 
-    <!-- FISH -->
-    <div class="p-card reveal">
+    <article class="p-card reveal d2" data-category="fish" data-product="Fresh Fish">
       <div class="p-card-img">
         <div class="p-badge">Daily Fresh</div>
-        <div class="p-stars">★ 4.9</div>
-        <img
-          src="https://images.unsplash.com/photo-1510130387422-82bed34b37e9?w=700&h=480&fit=crop&q=85"
-          alt="Fresh Fish"
-          onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1535556116002-6281ff3e9f36?w=700&h=480&fit=crop&q=85'"
-        />
+        <img src="https://images.unsplash.com/photo-1510130387422-82bed34b37e9?w=700&h=480&fit=crop&q=85" alt="Fresh Fish" loading="lazy"
+          onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1535556116002-6281ff3e9f36?w=700&h=480&fit=crop&q=85'"/>
       </div>
       <div class="p-card-body">
+        <div class="p-cat">Seafood</div>
         <h3>Fresh Fish</h3>
         <p class="p-desc">Straight from the catch. Cleaned, scaled, and ready to cook.</p>
+        <div class="weight-label">Select weight</div>
+        <div class="weight-row" role="group" aria-label="Fresh Fish weight">
+          <button class="weight-btn" type="button" data-weight="0.5">500g</button>
+          <button class="weight-btn active" type="button" data-weight="1">1 kg</button>
+          <button class="weight-btn" type="button" data-weight="2">2 kg</button>
+        </div>
         <div class="p-footer">
-          <div class="p-price">₹350 <sub>/ kg</sub></div>
-          <button class="p-btn" onclick="pick('Fresh Fish')">Add to Order</button>
+          <div class="p-price" data-price-display>₹350 <sub>/ 1 kg</sub></div>
+          <button class="p-btn" type="button" onclick="pick('Fresh Fish')">Add to Order</button>
         </div>
       </div>
-    </div>
-
+    </article>
   </div>
 </section>
 
-<!-- WHY US -->
 <section class="why-section" id="why">
-  <div class="sec-head">
+  <div class="sec-head reveal">
     <div class="sec-eyebrow">Why Choose Us</div>
     <h2>Quality You Can Trust</h2>
   </div>
   <div class="why-grid">
-    <div class="why-card reveal">
-      <div class="why-icon">🧊</div>
-      <h4>Cold Chain</h4>
-      <p>Maintained at optimal temperature from source to your doorstep.</p>
-    </div>
-    <div class="why-card reveal">
-      <div class="why-icon">⚡</div>
-      <h4>60-Min Delivery</h4>
-      <p>Order before noon and get it delivered same day, guaranteed.</p>
-    </div>
-    <div class="why-card reveal">
-      <div class="why-icon">✅</div>
-      <h4>Halal Certified</h4>
-      <p>All products are certified halal and hygienically processed.</p>
-    </div>
-    <div class="why-card reveal">
-      <div class="why-icon">🌿</div>
-      <h4>No Preservatives</h4>
-      <p>100% natural. No artificial additives or colour. Just pure meat.</p>
-    </div>
+    <div class="why-card reveal"><div class="why-icon">🧊</div><h4>Cold Chain</h4><p>Kept chilled from source to your doorstep to protect freshness.</p></div>
+    <div class="why-card reveal d1"><div class="why-icon">🛵</div><h4>Home Delivery</h4><p>Order on WhatsApp and we will confirm your delivery timing with you.</p></div>
+    <div class="why-card reveal d2"><div class="why-icon">✅</div><h4>Hygienic Handling</h4><p>Cleaned, cut and packed carefully, ready for your kitchen.</p></div>
+    <div class="why-card reveal d3"><div class="why-icon">🌿</div><h4>No Added Colour</h4><p>Just fresh meat, prepared plainly — no artificial colour added.</p></div>
   </div>
 </section>
 
-<!-- ORDER -->
 <section class="order-section" id="order">
   <div class="order-wrap">
-    <div class="sec-head">
+    <div class="sec-head reveal">
       <div class="sec-eyebrow">Place Your Order</div>
       <h2>Ready to Order?</h2>
-      <p>Fill in the details and we'll get your fresh order to you fast.</p>
+      <p>Add your details, check the summary, and send the complete order to us on WhatsApp.</p>
     </div>
-    <div class="form-row">
-      <div class="f-group">
-        <label>Your Name</label>
-        <input type="text" id="fname" placeholder="Enter your name"/>
+
+    <div class="order-layout">
+      <div class="panel reveal">
+        <h3>Your Details</h3>
+        <p class="panel-sub">We use these only to confirm and deliver your order.</p>
+        <form id="orderForm" novalidate>
+          <div class="form-row">
+            <div class="f-group">
+              <label for="fname">Your Name *</label>
+              <input type="text" id="fname" placeholder="Enter your name" autocomplete="name"/>
+              <span class="field-error" id="err-fname">Please enter your name.</span>
+            </div>
+            <div class="f-group">
+              <label for="fphone">Phone Number *</label>
+              <input type="tel" id="fphone" placeholder="+91 XXXXX XXXXX" autocomplete="tel" inputmode="tel"/>
+              <span class="field-error" id="err-fphone">Enter a valid 10-digit mobile number.</span>
+            </div>
+            <div class="f-group full">
+              <label for="faddress">Delivery Address *</label>
+              <textarea id="faddress" placeholder="House no., Street, Area, City..."></textarea>
+              <span class="field-error" id="err-faddress">Please enter your full delivery address.</span>
+            </div>
+            <div class="f-group full">
+              <label for="fnotes">Notes (optional)</label>
+              <input type="text" id="fnotes" placeholder="e.g. curry cut, less fat, deliver after 5 pm"/>
+            </div>
+          </div>
+        </form>
+
+        <div class="manual-add">
+          <h3 style="font-size:23px">Add an Item</h3>
+          <p class="panel-sub" style="margin-bottom:16px">Prefer choosing here instead of the menu? Add items directly.</p>
+          <div class="manual-grid">
+            <div class="f-group">
+              <label for="fproduct">Product</label>
+              <select id="fproduct">
+                <option>Fresh Chicken</option>
+                <option>Fresh Mutton</option>
+                <option>Fresh Fish</option>
+              </select>
+            </div>
+            <div class="f-group">
+              <label for="fweight">Weight</label>
+              <select id="fweight">
+                <option value="0.5">500g</option>
+                <option value="1" selected>1 kg</option>
+                <option value="2">2 kg</option>
+              </select>
+            </div>
+            <div class="f-group">
+              <label for="fqty">Quantity</label>
+              <input type="number" id="fqty" min="1" max="20" value="1"/>
+            </div>
+          </div>
+          <button class="add-manual-btn" type="button" onclick="addManual()">+ Add to Order Summary</button>
+        </div>
       </div>
-      <div class="f-group">
-        <label>Phone Number</label>
-        <input type="tel" id="fphone" placeholder="+91 XXXXX XXXXX"/>
-      </div>
-      <div class="f-group">
-        <label>Select Product</label>
-        <select id="fproduct">
-          <option>Fresh Chicken</option>
-          <option>Fresh Mutton</option>
-          <option>Fresh Fish</option>
-        </select>
-      </div>
-      <div class="f-group">
-        <label>Quantity (kg)</label>
-        <input type="number" id="fqty" min="1" value="1"/>
-      </div>
-      <div class="f-group full">
-        <label>Delivery Address</label>
-        <textarea id="faddress" placeholder="House no., Street, Area, City..."></textarea>
-      </div>
+
+      <aside class="panel summary-panel reveal d1" aria-label="Order summary">
+        <h3>Order Summary</h3>
+        <p class="panel-sub">Review weights and quantities before sending.</p>
+        <div id="cartLines"></div>
+        <div class="summary-rows">
+          <div class="summary-row"><span>Items</span><span id="summaryCount">0</span></div>
+          <div class="summary-row"><span>Subtotal</span><span id="summarySubtotal">₹0</span></div>
+          <div class="summary-row grand"><span>Estimated Total</span><span id="summaryTotal">₹0</span></div>
+          <p class="delivery-note">Delivery charge, if any, and final availability will be confirmed on WhatsApp before your order is finalised.</p>
+        </div>
+        <button class="order-submit" id="placeOrderBtn" type="button" onclick="placeOrder()" disabled>💬 Send Order on WhatsApp</button>
+        <button class="clear-btn" id="clearOrderBtn" type="button" onclick="clearOrder()" disabled>Clear Order</button>
+      </aside>
     </div>
-    <button class="order-submit" onclick="placeOrder()">🛒 Confirm Order</button>
   </div>
 </section>
 
-<!-- FOOTER -->
-<div id="contact-anchor"></div>
 <footer id="contact">
   <div class="foot-logo">Fresh Meat Shop</div>
-  <p class="foot-tag">Fresh · Hygienic · Fast Delivery</p>
-  <nav class="foot-nav">
-    <a href="#">Home</a>
-    <a href="#products">Menu</a>
-    <a href="#order">Order</a>
-    <a href="#contact">Contact</a>
-  </nav>
-  <a class="insta-link" href="https://www.instagram.com/reyan__farooq/?hl=en" target="_blank" rel="noopener noreferrer">
-    📸 &nbsp; Visit Our Instagram
-  </a>
-  <a class="btn-whatsapp" href="https://wa.me/917889767498?text=Hello%20Fresh%20Meat%20Shop%20Team%2C%20I%20have%20a%20question%20about%20my%20order." target="_blank" rel="noopener noreferrer">
-    💬 &nbsp; Contact on WhatsApp
-  </a>
+  <p class="foot-tag">Fresh · Hygienic · Home Delivery</p>
+  <div class="foot-nav" role="navigation" aria-label="Footer navigation">
+    <a href="#top">Home</a><a href="#products">Menu</a><a href="#why">Why Us</a><a href="#order">Order</a><a href="#contact">Contact</a>
+  </div>
+  <div class="foot-actions">
+    <a class="insta-link" href="https://www.instagram.com/reyan__farooq/?hl=en" target="_blank" rel="noopener noreferrer">📸 Visit Our Instagram</a>
+    <a class="btn-whatsapp" href="https://wa.me/917889767498?text=Hello%20Fresh%20Meat%20Shop%20Team%2C%20I%20have%20a%20question%20about%20my%20order." target="_blank" rel="noopener noreferrer">💬 Contact on WhatsApp</a>
+  </div>
   <p class="foot-copy">© 2025 Fresh Meat Shop. All rights reserved.</p>
 </footer>
 
-<div class="toast" id="toast"></div>
+<a class="whatsapp-float" href="https://wa.me/917889767498?text=Hello%20Fresh%20Meat%20Shop%20Team%2C%20I%20have%20a%20question%20about%20my%20order." target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">💬 <span class="wa-word">WhatsApp Us</span></a>
+<button class="back-top" id="backTop" type="button" aria-label="Back to top">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
-  // Scroll reveal
-  const ro = new IntersectionObserver(entries => {
-    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
-  }, { threshold: 0.1 });
-  document.querySelectorAll('.reveal').forEach(el => ro.observe(el));
+  const PRODUCTS = {
+    'Fresh Chicken': { pricePerKg: 220, emoji: '🍗' },
+    'Fresh Mutton':  { pricePerKg: 750, emoji: '🥩' },
+    'Fresh Fish':    { pricePerKg: 350, emoji: '🐟' }
+  };
+  const WHATSAPP_NUMBER = '917889767498';
+  const cart = new Map(); // key: "Product|weight" -> {name, weight, qty}
+  const selectedWeights = { 'Fresh Chicken': 1, 'Fresh Mutton': 1, 'Fresh Fish': 1 };
+  let toastTimer = null;
 
-  document.querySelectorAll('a[href="#contact"]').forEach(link => {
-    link.addEventListener('click', function(event) {
-      event.preventDefault();
-      const target = document.getElementById('contact') || document.getElementById('contact-anchor');
-      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  const money = n => '₹' + Math.round(n).toLocaleString('en-IN');
+  const weightLabel = w => w === 0.5 ? '500g' : w + ' kg';
+  const linePrice = item => PRODUCTS[item.name].pricePerKg * item.weight * item.qty;
+
+  /* Scroll reveal */
+  const revealObserver = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); revealObserver.unobserve(e.target); } });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+  /* Sticky nav + back to top */
+  const nav = document.getElementById('mainNav');
+  const backTop = document.getElementById('backTop');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 40);
+    backTop.classList.toggle('show', window.scrollY > 650);
+  }, { passive: true });
+  backTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+  /* Mobile menu */
+  const menuToggle = document.getElementById('menuToggle');
+  const navLinks = document.getElementById('navLinks');
+  menuToggle.addEventListener('click', () => {
+    const open = navLinks.classList.toggle('open');
+    menuToggle.setAttribute('aria-expanded', open);
+    menuToggle.textContent = open ? '✕' : '☰';
+  });
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    navLinks.classList.remove('open');
+    menuToggle.setAttribute('aria-expanded', 'false');
+    menuToggle.textContent = '☰';
+  }));
+
+  /* Product filter */
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const f = btn.dataset.filter;
+      document.querySelectorAll('.p-card').forEach(card => {
+        const show = f === 'all' || card.dataset.category === f;
+        card.classList.toggle('hidden', !show);
+        if (show) card.classList.add('visible');
+      });
     });
   });
 
+  /* Weight selection updates card price */
+  document.querySelectorAll('.p-card').forEach(card => {
+    const name = card.dataset.product;
+    const display = card.querySelector('[data-price-display]');
+    card.querySelectorAll('.weight-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        card.querySelectorAll('.weight-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const w = parseFloat(btn.dataset.weight);
+        selectedWeights[name] = w;
+        display.innerHTML = money(PRODUCTS[name].pricePerKg * w) + ' <sub>/ ' + weightLabel(w) + '</sub>';
+      });
+    });
+  });
+
+  function addToCart(name, weight, qty) {
+    const key = name + '|' + weight;
+    const existing = cart.get(key);
+    if (existing) existing.qty = Math.min(existing.qty + qty, 20);
+    else cart.set(key, { name, weight, qty });
+    renderCart(true);
+  }
+
+  /* Original function, improved: adds selected weight instead of just preselecting */
   function pick(name) {
+    const weight = selectedWeights[name] || 1;
     document.getElementById('fproduct').value = name;
+    document.getElementById('fweight').value = String(weight);
+    addToCart(name, weight, 1);
+    showToast(PRODUCTS[name].emoji + ' ' + name + ' (' + weightLabel(weight) + ') added to your order.', 'success');
+  }
+
+  function addManual() {
+    const name = document.getElementById('fproduct').value;
+    const weight = parseFloat(document.getElementById('fweight').value);
+    let qty = parseInt(document.getElementById('fqty').value, 10);
+    if (isNaN(qty) || qty < 1) qty = 1;
+    if (qty > 20) qty = 20;
+    document.getElementById('fqty').value = qty;
+    addToCart(name, weight, qty);
+    showToast(PRODUCTS[name].emoji + ' ' + qty + ' × ' + name + ' (' + weightLabel(weight) + ') added.', 'success');
+  }
+
+  function changeQty(key, delta) {
+    const item = cart.get(key);
+    if (!item) return;
+    item.qty += delta;
+    if (item.qty < 1) cart.delete(key);
+    if (item.qty > 20) item.qty = 20;
+    renderCart(false);
+  }
+
+  function removeLine(key) {
+    const item = cart.get(key);
+    cart.delete(key);
+    renderCart(false);
+    if (item) showToast(item.name + ' removed from your order.');
+  }
+
+  function clearOrder() {
+    if (!cart.size) return;
+    cart.clear();
+    renderCart(false);
+    showToast('Order cleared. Add fresh items whenever you are ready.');
+  }
+
+  function cartTotals() {
+    let count = 0, total = 0;
+    cart.forEach(item => { count += item.qty; total += linePrice(item); });
+    return { count, total };
+  }
+
+  function renderCart(bump) {
+    const wrap = document.getElementById('cartLines');
+    const { count, total } = cartTotals();
+    if (!cart.size) {
+      wrap.innerHTML = '<div class="cart-empty"><span class="big">🧺</span>Your order is empty.<br>Add chicken, mutton or fish from the menu above.</div>';
+    } else {
+      wrap.innerHTML = Array.from(cart.entries()).map(([key, item]) =>
+        '<div class="cart-line">' +
+          '<div><div class="cart-line-name">' + PRODUCTS[item.name].emoji + ' ' + item.name + '</div>' +
+          '<div class="cart-line-meta">' + weightLabel(item.weight) + ' pack · ' + money(PRODUCTS[item.name].pricePerKg * item.weight) + ' each</div>' +
+          '<div class="qty-controls">' +
+            '<button class="qty-btn" type="button" aria-label="Decrease quantity" onclick="changeQty(\'' + key + '\',-1)">−</button>' +
+            '<span class="qty-val">' + item.qty + '</span>' +
+            '<button class="qty-btn" type="button" aria-label="Increase quantity" onclick="changeQty(\'' + key + '\',1)">+</button>' +
+            '<button class="remove-btn" type="button" onclick="removeLine(\'' + key + '\')">Remove</button>' +
+          '</div></div>' +
+          '<div class="cart-line-total">' + money(linePrice(item)) + '</div>' +
+        '</div>'
+      ).join('');
+    }
+    document.getElementById('summaryCount').textContent = count;
+    document.getElementById('summarySubtotal').textContent = money(total);
+    document.getElementById('summaryTotal').textContent = money(total);
+    document.getElementById('placeOrderBtn').disabled = !cart.size;
+    document.getElementById('clearOrderBtn').disabled = !cart.size;
+    const badge = document.getElementById('cartCount');
+    badge.textContent = count;
+    if (bump) { badge.classList.remove('bump'); void badge.offsetWidth; badge.classList.add('bump'); }
+  }
+
+  function goToOrder() {
     document.getElementById('order').scrollIntoView({ behavior: 'smooth' });
   }
 
+  function setFieldError(id, hasError) {
+    document.getElementById(id).classList.toggle('invalid', hasError);
+    document.getElementById('err-' + id).classList.toggle('show', hasError);
+    return !hasError;
+  }
+  ['fname', 'fphone', 'faddress'].forEach(id => {
+    document.getElementById(id).addEventListener('input', () => setFieldError(id, false));
+  });
+
+  /* Original function, improved: validates, then sends summary via WhatsApp */
   function placeOrder() {
-    const n = document.getElementById('fname').value.trim();
-    const p = document.getElementById('fphone').value.trim();
-    const a = document.getElementById('faddress').value.trim();
-    if (!n || !p || !a) { showToast('⚠️  Please fill in all required fields.'); return; }
-    showToast('✅  Order placed! We\'ll call you to confirm.');
+    const name = document.getElementById('fname').value.trim();
+    const phoneRaw = document.getElementById('fphone').value.trim();
+    const address = document.getElementById('faddress').value.trim();
+    const notes = document.getElementById('fnotes').value.trim();
+    const phoneDigits = phoneRaw.replace(/\D/g, '').replace(/^91(?=\d{10}$)/, '');
+
+    let valid = true;
+    valid = setFieldError('fname', name.length < 2) && valid;
+    valid = setFieldError('fphone', !/^[6-9]\d{9}$/.test(phoneDigits)) && valid;
+    valid = setFieldError('faddress', address.length < 10) && valid;
+
+    if (!cart.size) {
+      showToast('🧺 Your order is empty — add an item from the menu first.', 'error');
+      document.getElementById('products').scrollIntoView({ behavior: 'smooth' });
+      return;
+    }
+    if (!valid) {
+      showToast('⚠️ Please fix the highlighted fields so we can deliver your order.', 'error');
+      const firstInvalid = document.querySelector('.invalid');
+      if (firstInvalid) firstInvalid.focus();
+      return;
+    }
+
+    const { total } = cartTotals();
+    const lines = Array.from(cart.values()).map(item =>
+      '• ' + item.name + ' — ' + weightLabel(item.weight) + ' × ' + item.qty + ' = ' + money(linePrice(item))
+    );
+    const message = [
+      'Hello Fresh Meat Shop! I would like to place an order.',
+      '',
+      ...lines,
+      '',
+      'Estimated total: ' + money(total),
+      '',
+      'Name: ' + name,
+      'Phone: +91 ' + phoneDigits,
+      'Delivery address: ' + address,
+      notes ? 'Notes: ' + notes : null,
+      '',
+      'Please confirm availability, delivery charge and timing. Thank you!'
+    ].filter(Boolean).join('\n');
+
+    window.open('https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(message), '_blank', 'noopener');
+    showToast('✅ Opening WhatsApp with your order summary — just press send to confirm.', 'success');
   }
 
-  function showToast(msg) {
+  /* Original function, improved: types + queue-safe timer */
+  function showToast(msg, type) {
     const t = document.getElementById('toast');
     t.textContent = msg;
-    t.classList.add('show');
-    setTimeout(() => t.classList.remove('show'), 3600);
+    t.className = 'toast show' + (type ? ' ' + type : '');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove('show'), 3800);
   }
+
+  renderCart(false);
 </script>
 </body>
 </html>
